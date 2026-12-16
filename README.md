@@ -1,3 +1,3 @@
-# GA6 Q2 Report
+# GA6 Q2: The chart without a CSV
 
-Extracted interactive chart revenue data.
+Extracted revenue data from the interactive chart.
