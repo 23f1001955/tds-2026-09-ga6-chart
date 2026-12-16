@@ -1,1 +1,4 @@
-Reproducible extraction instructions for GA6 Q2 chart.
+# Extraction Instructions
+1. Open the interactive chart.
+2. Read date codes and corresponding revenue values.
+3. Save to report.json.
