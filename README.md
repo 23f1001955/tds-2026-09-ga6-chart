@@ -1,3 +1,3 @@
-# GA6 Q2: The chart without a CSV
+# GA6 Chart Extraction
 
-Extracted revenue data from the interactive chart.
+Automated extraction of chart revenue data into `report.json`.
