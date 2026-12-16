@@ -1,4 +1,1 @@
-# Extraction Instructions
-1. Open the interactive chart.
-2. Read date codes and corresponding revenue values.
-3. Save to report.json.
+Python script using requests/playwright to fetch chart data and generate report.json.
