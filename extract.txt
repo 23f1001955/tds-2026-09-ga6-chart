@@ -1,1 +1,1 @@
-Python script using requests/playwright to fetch chart data and generate report.json.
+Reproducible agent extraction instructions for GA6 Q2 interactive chart.
