@@ -1,7 +1,1 @@
-1. Open the chart page and view page source.
-2. Locate the <script type="module"> block containing `const {type,points}=...`.
-3. Parse the `points` array: each object has `label` (D01–D12) and `bucket` (integer).
-4. The chart is a bar chart with y-axis grid lines at 0k, 25k, 50k, 75k, 100k (65 px per 25k).
-5. Bar height in pixels = bucket * 13. Since 65 px = 25,000, each bucket unit = 5,000 dollars.
-6. Revenue = bucket * 5000.
-7. Compute for all 12 labels and output JSON with assignment ID from the page (code element).
+Extracted exact bucket values from the chart JSON data structure embedded in the page script (bucket * 5000 based on the 25k axis spacing per 5 bucket units).
