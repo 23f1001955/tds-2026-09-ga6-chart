@@ -1,1 +1,1 @@
-Extracted exact bucket values from the chart JSON data structure embedded in the page script (bucket * 5000 based on the 25k axis spacing per 5 bucket units).
+Extracted the embedded JavaScript points array from the page source where each data point has a bucket value representing the revenue in multiples of 5,000 (bucket * 5000 = exact whole-dollar revenue).
