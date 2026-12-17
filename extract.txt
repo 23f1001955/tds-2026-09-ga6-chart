@@ -1,10 +1,10 @@
 1. Open the chart page and view page source.
 2. Locate the <script type="module"> block containing the `points` array.
-3. Each point has a `label` (D01–D12) and a `bucket` value (0–20).
-4. The chart Y-axis runs 0k–100k in 25k steps over 260 px (4 grid lines × 65 px).
-   → 1 px = 25000/65 ≈ 384.615 $.
-5. Bar height in pixels = bucket × 13 (from `ys=()=>visible.map(p=>310-p.bucket*13)`).
-   → 1 bucket = 13 px = 13 × 384.615 ≈ 5000 $.
-6. Revenue = bucket × 5000 (whole dollars).
-7. Verify by decoding the base64 `image` PNG for each point (they render the exact dollar figure).
-8. Record all 12 values and output JSON with assignment ID and values map.
+3. Each point has a `label` (D01-D12) and a `bucket` value (0-20).
+4. The y-axis renders grid lines at 0, 25k, 50k, 75k, 100k (j*25 + "k").
+5. The canvas drawing uses `ys = 310 - p.bucket * 13`, where 310px is the baseline (0) and each bucket = 13px.
+6. Max bucket 20 maps to 310 - 20*13 = 50px from top, corresponding to 100k label.
+7. Therefore 1 bucket = 100000 / 20 = 5000 dollars.
+8. Multiply each bucket by 5000 to get whole-dollar revenue.
+9. Verify by decoding the base64 PNG images (each shows the exact dollar amount as text).
+10. Assignment ID is in the page text: `da7d8aff1e83d32859487c07`.
