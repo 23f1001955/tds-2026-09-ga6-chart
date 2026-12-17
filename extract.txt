@@ -1,7 +1,7 @@
-1. Open the chart page and view page source (or inspect the <script type="module"> block).
-2. Locate the `points` array in the embedded JavaScript: it contains 12 objects, each with `label` (D01–D12) and `bucket` (integer 0–20).
-3. The chart's y-axis is drawn with grid lines at 0k, 25k, 50k, 75k, 100k. The drawing code computes y-position as `310 - bucket * 13`. The vertical pixel range for 0–100k is 260 px (4 intervals × 65 px). Hence 65 px = 25,000 → 13 px = 5,000. Therefore each bucket unit = $5,000.
-4. Multiply every bucket by 5,000 to get the exact whole-dollar revenue.
-5. Record the assignment ID from the page (shown as `Assignment ID: <code>da7d8aff1e83d32859487c07</code>`).
-6. Write the JSON object with `assignment` and `values` mapping each label to its dollar value.
-7. Commit report.json, README.md, and this extract.txt to a public GitHub repo; submit the permalink (full commit SHA) to the grading form.
+1. Open the chart page and view page source.
+2. Locate the <script type="module"> block containing the `points` array.
+3. Each point has a `label` (D01-D12) and a base64-encoded PNG `image` showing the exact revenue.
+4. Decode each base64 string (after `data:image/png;base64,`) and open the PNG to read the dollar value.
+5. The bucket values in the JS (3, 18, 20, 4, 12, 2, 8, 7, 17, 11, 2, 15) correspond to thousands of dollars (bucket * 1000).
+6. Verify by checking the Y-axis: grid lines at 0, 25k, 50k, 75k, 100k with bucket*13 pixel scaling (310 - bucket*13).
+7. Map each label to bucket * 1000 for whole-dollar integers.
