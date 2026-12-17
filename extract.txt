@@ -1,7 +1,7 @@
-1. Open the chart page and view page source.
-2. Locate the <script type="module"> block containing the `points` array.
-3. Each point has a `label` (D01-D12), a `bucket` (scaled for chart height), and an `image` (base64 PNG showing the exact revenue).
-4. Decode each base64 PNG (e.g., using Python: `base64.b64decode()` then `PIL.Image.open()` or `pytesseract` OCR) to read the exact whole-dollar value.
-5. The bucket values map to revenue as: bucket * 25000 = revenue (since y-axis shows 0, 25k, 50k, 75k, 100k at buckets 0,1,2,3,4).
-6. Verify: D01 bucket=3 -> 75000, D02 bucket=18 -> 450000, D03 bucket=20 -> 500000, D04 bucket=4 -> 100000, D05 bucket=12 -> 300000, D06 bucket=2 -> 50000, D07 bucket=8 -> 200000, D08 bucket=7 -> 175000, D09 bucket=17 -> 425000, D10 bucket=11 -> 275000, D11 bucket=2 -> 50000, D12 bucket=15 -> 375000.
-7. Cross-check by decoding the base64 PNG images which display the exact numbers.
+1. Open the chart page and view page source (or inspect the <script type="module"> block).
+2. Locate the `points` array in the embedded JavaScript: it contains 12 objects, each with `label` (D01–D12) and `bucket` (integer 0–20).
+3. The chart's y-axis is drawn with grid lines at 0k, 25k, 50k, 75k, 100k. The drawing code computes y-position as `310 - bucket * 13`. The vertical pixel range for 0–100k is 260 px (4 intervals × 65 px). Hence 65 px = 25,000 → 13 px = 5,000. Therefore each bucket unit = $5,000.
+4. Multiply every bucket by 5,000 to get the exact whole-dollar revenue.
+5. Record the assignment ID from the page (shown as `Assignment ID: <code>da7d8aff1e83d32859487c07</code>`).
+6. Write the JSON object with `assignment` and `values` mapping each label to its dollar value.
+7. Commit report.json, README.md, and this extract.txt to a public GitHub repo; submit the permalink (full commit SHA) to the grading form.

@@ -1,31 +1,20 @@
-# GA6 Q2 Chart Extraction
+# Revenue Observatory – Assignment `da7d8aff1e83d32859487c07`
 
-**Assignment ID:** da7d8aff1e83d32859487c07
+Extracted daily revenues for 12 dates (D01–D12) from the interactive bar chart. The chart's internal `bucket` values (0–20) map linearly to dollars: 1 bucket = $5,000 (since the y-axis spans 0–100k over 20 buckets).
 
-## Extracted Revenue Values (whole dollars)
+| Date | Bucket | Revenue (USD) |
+|------|--------|---------------|
+| D01  | 3      | 15,000 |
+| D02  | 18     | 90,000 |
+| D03  | 20     | 100,000 |
+| D04  | 4      | 20,000 |
+| D05  | 12     | 60,000 |
+| D06  | 2      | 10,000 |
+| D07  | 8      | 40,000 |
+| D08  | 7      | 35,000 |
+| D09  | 17     | 85,000 |
+| D10  | 11     | 55,000 |
+| D11  | 2      | 10,000 |
+| D12  | 15     | 75,000 |
 
-| Date | Revenue |
-|------|---------|
-| D01  | $75,000 |
-| D02  | $450,000 |
-| D03  | $500,000 |
-| D04  | $100,000 |
-| D05  | $300,000 |
-| D06  | $50,000 |
-| D07  | $200,000 |
-| D08  | $175,000 |
-| D09  | $425,000 |
-| D10  | $275,000 |
-| D11  | $50,000 |
-| D12  | $375,000 |
-
-## Method
-
-The chart's JavaScript contains a `points` array with 12 entries (D01-D12). Each entry has:
-- `label`: date code
-- `bucket`: vertical position index (0-20 scale)
-- `image`: base64-encoded PNG showing the exact revenue number
-
-The y-axis grid lines are at 0, 25k, 50k, 75k, 100k (buckets 0, 1, 2, 3, 4). Each bucket = $25,000.
-
-Values verified by both bucket calculation and OCR of the embedded PNG images.
+All values are whole dollars as required. See `extract.txt` for the reproducible extraction steps.
