@@ -1,8 +1,10 @@
-# GA6 Q2 Chart Extraction
+# Revenue Observatory Chart Extraction
 
 **Assignment ID:** `da7d8aff1e83d32859487c07`
 
-**Source:** Revenue Observatory interactive bar chart (two weeks, 6 dates each). The page embeds all 12 data points in a JavaScript `points` array with `bucket` values (0–25). The y-axis scale is 0–100k in 25k steps over 260 px → 1 bucket = 5,000 USD.
+**Chart Type:** Bar chart with two weeks (6 dates each).
+
+**Extraction Method:** Parsed the embedded JavaScript `points` array from the page source. Each point has a `bucket` value (0–20). The y-axis renders labels 0, 25k, 50k, 75k, 100k at bucket steps of 5, giving a scale factor of 5,000 dollars per bucket unit.
 
 **Values (whole dollars):**
 | Date | Bucket | Revenue |
@@ -20,4 +22,4 @@
 | D11  | 2      | 10,000  |
 | D12  | 15     | 75,000  |
 
-**Verification:** Each point includes a base64 PNG (`image` field) showing the exact dollar amount; decoding confirms the bucket×5000 calculation.
+**Files in this commit:** `report.json`, `extract.txt`, `README.md`.

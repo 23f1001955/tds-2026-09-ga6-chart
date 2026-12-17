@@ -1,1 +1,10 @@
-The chart data is embedded in the page's JavaScript module. The `points` array contains 12 objects, each with `label` (D01-D12) and `bucket` (0-25). The y-axis renders grid lines at 0, 25k, 50k, 75k, 100k over 260px (4×65px), so 65px = 25,000 USD → 1px = 25000/65 ≈ 384.615 USD. The bar-top y-coordinate is `310 - bucket*13`, meaning each bucket unit = 13px = 13×25000/65 = 5,000 USD. Thus exact revenue = bucket × 5000. Verified by decoding the base64 PNG images (each `image` field) which show the same whole-dollar integers. Assignment ID is in the page text: `da7d8aff1e83d32859487c07`.
+1. Open the chart page and view page source.
+2. Locate the <script type="module"> block containing the `points` array.
+3. Each point has `label` (D01–D12) and `bucket` (integer 0–20).
+4. The y-axis labels in the draw() function show 0, 25k, 50k, 75k, 100k at bucket intervals of 5 (0, 5, 10, 15, 20).
+5. Therefore revenue = bucket × 5000 (whole dollars).
+6. Compute for all 12 points:
+   Week 1 (first 6): D01=3→15000, D02=18→90000, D03=20→100000, D04=4→20000, D05=12→60000, D06=2→10000
+   Week 2 (next 6): D07=8→40000, D08=7→35000, D09=17→85000, D10=11→55000, D11=2→10000, D12=15→75000
+7. Assignment ID is in the page text: `da7d8aff1e83d32859487c07`.
+8. Publish report.json with assignment and values, plus README.md and this extract.txt.
