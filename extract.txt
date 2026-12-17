@@ -1,1 +1,18 @@
-Reproducible agent extraction instructions for GA6 Q2 interactive chart.
+1. Open the chart page and view page source (or inspect the <script type="module"> block).
+2. Locate the `points` array in the embedded JavaScript: each object has `label` (D01–D12) and `bucket` (integer 2–20).
+3. The chart type is "bar". The y-axis grid lines are drawn at 0, 25k, 50k, 75k, 100k (see loop `for(let j=0;j<=4;j++)` with label `String(j*25)+"k"`).
+4. Pixel mapping: `ys = visible.map(p => 310 - p.bucket * 13)`. The 100k grid line sits at y=50 (310 - 4*65). Bucket 20 maps to y=50 → 20 * 13 = 260px from bottom = 100,000.
+5. Therefore 1 bucket = 5,000 dollars. Multiply every `bucket` by 5000 to get whole-dollar revenue.
+6. Record all 12 labels and computed values.
+7. Assignment ID is in the page text: `Assignment ID: da7d8aff1e83d32859487c07`.
+
+Verification script (Python):
+```python
+buckets = {
+    'D01': 3, 'D02': 18, 'D03': 20, 'D04': 4,
+    'D05': 12, 'D06': 2, 'D07': 8, 'D08': 7,
+    'D09': 17, 'D10': 11, 'D11': 2, 'D12': 15
+}
+values = {k: v * 5000 for k, v in buckets.items()}
+print(values)
+```
