@@ -1,1 +1,8 @@
-Extracted the bucket multiplier from the embedded HTML/JavaScript object where bucket 20 equals 100,000 USD (scale factor of 5,000 per bucket unit). Multiplied each date's bucket value by 5,000.
+1. Open the chart page and view page source.
+2. Locate the <script type="module"> block containing the `points` array.
+3. Each point has a `bucket` (0-20) for bar height and a base64 PNG `image` showing the exact dollar value.
+4. The y-axis scale: 20 buckets = 100,000 (top grid line labeled "100k"), so 1 bucket = 5,000 USD.
+5. Verify by decoding each base64 image (e.g., using Python: `base64.b64decode(...)` then OCR or visual inspection). The images render the exact whole-dollar numbers.
+6. Map each label (D01-D12) to its bucket * 5000, then confirm against the decoded image text.
+7. Assignment ID is in the page text: `Assignment ID: da7d8aff1e83d32859487c07`.
+8. Output JSON with assignment and all 12 values.
