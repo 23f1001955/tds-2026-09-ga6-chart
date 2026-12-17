@@ -1,8 +1,7 @@
 1. Open the chart page and view page source.
-2. Locate the <script type="module"> block containing the `points` array.
-3. Each point has a `bucket` (0-20) for bar height and a base64 PNG `image` showing the exact dollar value.
-4. The y-axis scale: 20 buckets = 100,000 (top grid line labeled "100k"), so 1 bucket = 5,000 USD.
-5. Verify by decoding each base64 image (e.g., using Python: `base64.b64decode(...)` then OCR or visual inspection). The images render the exact whole-dollar numbers.
-6. Map each label (D01-D12) to its bucket * 5000, then confirm against the decoded image text.
-7. Assignment ID is in the page text: `Assignment ID: da7d8aff1e83d32859487c07`.
-8. Output JSON with assignment and all 12 values.
+2. Locate the <script type="module"> block containing `const {type,points}=...`.
+3. Parse the `points` array: each object has `label` (D01–D12) and `bucket` (integer).
+4. The chart is a bar chart with y-axis grid lines at 0k, 25k, 50k, 75k, 100k (65 px per 25k).
+5. Bar height in pixels = bucket * 13. Since 65 px = 25,000, each bucket unit = 5,000 dollars.
+6. Revenue = bucket * 5000.
+7. Compute for all 12 labels and output JSON with assignment ID from the page (code element).
