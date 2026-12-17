@@ -1,8 +1,1 @@
-1. Open the chart page and view page source.
-2. Locate the <script type="module"> block containing the `points` array.
-3. Each point has a `bucket` value (0-20) and a base64 PNG `image` showing the exact dollar amount.
-4. The y-axis renders 0k, 25k, 50k, 75k, 100k at buckets 0, 5, 10, 15, 20 respectively (bucket * 13px per bucket, 65px per 25k).
-5. Therefore 1 bucket = 5,000 USD. Multiply each bucket by 5000 to get whole-dollar revenue.
-6. Verification: decode any base64 image (e.g., D03 bucket 20 → image shows "100000") to confirm the scale.
-7. Assignment ID is in the page text: `Assignment ID: da7d8aff1e83d32859487c07`.
-8. Output JSON with all 12 date codes D01-D12 mapped to bucket*5000.
+The chart data is embedded in the page's JavaScript module. The `points` array contains 12 objects, each with `label` (D01-D12) and `bucket` (0-25). The y-axis renders grid lines at 0, 25k, 50k, 75k, 100k over 260px (4×65px), so 65px = 25,000 USD → 1px = 25000/65 ≈ 384.615 USD. The bar-top y-coordinate is `310 - bucket*13`, meaning each bucket unit = 13px = 13×25000/65 = 5,000 USD. Thus exact revenue = bucket × 5000. Verified by decoding the base64 PNG images (each `image` field) which show the same whole-dollar integers. Assignment ID is in the page text: `da7d8aff1e83d32859487c07`.
