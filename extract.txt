@@ -1,17 +1,8 @@
-1. Open the chart page and view page source (or inspect the <script type="module"> block).
-2. Locate the `points` array in the embedded JavaScript: each object has `label` (D01–D12) and `bucket` (integer 0–20).
-3. The y-axis renders labels "0k", "25k", "50k", "75k", "100k" at bucket positions 0, 5, 10, 15, 20 respectively (see draw(): `ctx.fillText(String(j*25)+"k",...)` and `ys=()=>visible.map(p=>310-p.bucket*13)`).
-4. Therefore 1 bucket unit = 100,000 / 20 = 5,000 whole dollars.
-5. Multiply each point's `bucket` by 5000 to get the exact revenue:
-   D01:3→15000, D02:18→90000, D03:20→100000, D04:4→20000,
-   D05:12→60000, D06:2→10000, D07:8→40000, D08:7→35000,
-   D09:17→85000, D10:11→55000, D11:2→10000, D12:15→75000.
-6. Output JSON with assignment ID (from page: `da7d8aff1e83d32859487c07`) and the 12 values.
-
-Verification script (Python):
-```python
-buckets = {"D01":3,"D02":18,"D03":20,"D04":4,"D05":12,"D06":2,
-           "D07":8,"D08":7,"D09":17,"D10":11,"D11":2,"D12":15}
-values = {k:v*5000 for k,v in buckets.items()}
-print(values)
-```
+1. Open the chart page and view page source.
+2. Locate the <script type="module"> block containing the `points` array.
+3. Each point has a `bucket` value (0-20) and a base64 PNG `image` showing the exact dollar amount.
+4. The y-axis renders 0k, 25k, 50k, 75k, 100k at buckets 0, 5, 10, 15, 20 respectively (bucket * 13px per bucket, 65px per 25k).
+5. Therefore 1 bucket = 5,000 USD. Multiply each bucket by 5000 to get whole-dollar revenue.
+6. Verification: decode any base64 image (e.g., D03 bucket 20 → image shows "100000") to confirm the scale.
+7. Assignment ID is in the page text: `Assignment ID: da7d8aff1e83d32859487c07`.
+8. Output JSON with all 12 date codes D01-D12 mapped to bucket*5000.
