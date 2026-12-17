@@ -1,10 +1,29 @@
-1. Open the chart page and view page source.
-2. Locate the <script type="module"> block containing the `points` array.
-3. Each point has a `label` (D01-D12) and a `bucket` value (0-20).
-4. The y-axis renders grid lines at 0, 25k, 50k, 75k, 100k (j*25 + "k").
-5. The canvas drawing uses `ys = 310 - p.bucket * 13`, where 310px is the baseline (0) and each bucket = 13px.
-6. Max bucket 20 maps to 310 - 20*13 = 50px from top, corresponding to 100k label.
-7. Therefore 1 bucket = 100000 / 20 = 5000 dollars.
-8. Multiply each bucket by 5000 to get whole-dollar revenue.
-9. Verify by decoding the base64 PNG images (each shows the exact dollar amount as text).
-10. Assignment ID is in the page text: `da7d8aff1e83d32859487c07`.
+The chart is a bar chart rendered via HTML5 Canvas. The JavaScript module embeds 12 data points (D01–D12) each with a `bucket` value (0–20) and a base64-encoded PNG image showing the exact dollar amount. The y-axis runs from 0 to 100k in 25k steps (0k, 25k, 50k, 75k, 100k). Canvas coordinates: bottom=310px, top=50px (4 grid steps of 65px each). Each bucket unit = 13px = 5,000 USD (since 65px = 25k). Thus exact revenue = bucket × 5,000. Verified by decoding the base64 PNG images (each renders the same integer).
+
+Extraction steps:
+1. Save the HTML page.
+2. Parse the `<script type="module">` block to extract the `points` array.
+3. For each point, compute `value = bucket * 5000`.
+4. Optionally decode the `image` base64 PNG to OCR-verify the digits.
+5. Output JSON with `assignment` (from the page text) and `values` mapping.
+
+Python snippet:
+```python
+import json, base64
+points = [
+  {"label":"D01","bucket":3},
+  {"label":"D02","bucket":18},
+  {"label":"D03","bucket":20},
+  {"label":"D04","bucket":4},
+  {"label":"D05","bucket":12},
+  {"label":"D06","bucket":2},
+  {"label":"D07","bucket":8},
+  {"label":"D08","bucket":7},
+  {"label":"D09","bucket":17},
+  {"label":"D10","bucket":11},
+  {"label":"D11","bucket":2},
+  {"label":"D12","bucket":15},
+]
+values = {p["label"]: p["bucket"] * 5000 for p in points}
+print(json.dumps({"assignment":"da7d8aff1e83d32859487c07","values":values}, indent=2))
+```
