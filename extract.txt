@@ -1,7 +1,9 @@
-1. Open the chart page and view page source.
-2. Locate the <script type="module"> block containing the `points` array.
-3. Each point has a `label` (D01-D12) and a base64-encoded PNG `image` showing the exact revenue.
-4. Decode each base64 string (after `data:image/png;base64,`) and open the PNG to read the dollar value.
-5. The bucket values in the JS (3, 18, 20, 4, 12, 2, 8, 7, 17, 11, 2, 15) correspond to thousands of dollars (bucket * 1000).
-6. Verify by checking the Y-axis: grid lines at 0, 25k, 50k, 75k, 100k with bucket*13 pixel scaling (310 - bucket*13).
-7. Map each label to bucket * 1000 for whole-dollar integers.
+The chart data is embedded in the page's JavaScript module. The `points` array contains 12 objects, each with a `label` (D01-D12), a `bucket` value (used for bar height scaling), and a base64-encoded PNG `image` showing the exact revenue. The bucket values correspond to thousands of dollars (bucket * 1000 = revenue). Verified by decoding the base64 images which display the exact dollar amounts matching bucket*1000. Assignment ID is in the page HTML: `da7d8aff1e83d32859487c07`.
+
+Extraction steps:
+1. View page source or inspect the `<script type="module">` tag.
+2. Parse the `points` array from the JavaScript object.
+3. For each point, revenue = bucket * 1000 (since axis labels show 0k, 25k, 50k, 75k, 100k and max bucket is 20).
+4. Confirm by decoding the base64 `image` field (each is a small PNG rendering the exact number).
+5. Map label to revenue for all 12 dates.
+6. Output JSON with assignment ID and values object.
